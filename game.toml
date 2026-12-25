@@ -1,0 +1,21 @@
+# Galactic Trader. Build with:  python -m centris build .
+[game]
+name = "Galactic Trader"
+exe = "galactictrader"  # galactictrader.exe on Windows; written next to this file
+data_dir = "GalacticTraderData"  # saves and preferences live here, next to the executable
+default_save = "Untitled"
+
+[source]
+# Your own copy of the original game: a StuffIt/Compact Pro archive, a disk image or a MacBinary
+# file. It is not committed; set the real path in game.local.toml or pass --source to the build.
+archive = "Galactic_Trader_1.13.sit"
+app = "Galactic Trader"
+# The release this project is made for; another one is rejected.
+rsrc_sha256 = "efe04303e302992f193b6fad4c8e03df6809aa3fe059d6277c9575ebe2d8b717"
+
+[runtime]
+scale = 2  # screen pixels per Mac pixel; 0 remembers the user's choice
+controls = "classic"  # "classic" System 7 look, or "modern" flat desktop-style controls
+backend = "auto"  # auto: win32 on Windows, sdl2 on Linux
+screen_depth = 8  # with more colours it warns that it lacks the memory to show them
+# screen = "640x480"  # fixed Mac screen size; default fills the desktop work area

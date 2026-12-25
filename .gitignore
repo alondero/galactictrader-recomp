@@ -1,0 +1,24 @@
+# The original game and anything derived from it: supplied by each user, never committed
+/Galactic_Trader_1.13.sit
+*.sit
+*.SIT
+*.zip
+*.dsk
+*.img
+*.rsrc
+GalacticTraderData/
+build/
+dist/
+/galactictrader
+/galactictrader.exe
+SDL2.dll
+
+# Local environment and tooling
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ruff_cache/
+.claude/
+CLAUDE.local.md
+game.local.toml
