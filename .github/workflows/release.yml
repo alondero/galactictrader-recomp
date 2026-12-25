@@ -84,7 +84,11 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download original-files --repo "$GITHUB_REPOSITORY" --pattern "$ORIGINAL"
+        run: |
+          if ! gh release download original-files --repo "$GITHUB_REPOSITORY" --pattern "$ORIGINAL"; then
+            echo "::error::Create a pre-release tagged original-files and attach $ORIGINAL to it (see README.md, Releases)"
+            exit 1
+          fi
 
       - name: Lint
         run: python -m ruff check .
