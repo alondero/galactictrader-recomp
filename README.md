@@ -82,16 +82,18 @@ travelling again.
 
 ## Releases
 
-*Actions > Release > Run workflow* builds, tests and packages the game for Windows x64 and Linux
-x64 and publishes both as a GitHub release. It asks for a version tag such as `v1.0.0`.
+The [releases page](https://github.com/alondero/galactictrader-recomp/releases) has source kits: this repository together with the
+Centris version it is tested against, in one `.zip`. A kit holds no part of Galactic Trader, so there is no
+ready-made program to download. Unpack it, add your own `Galactic_Trader_1.13.sit` and follow the build steps
+above, skipping the `git` commands.
 
-The workflow gets the original game from the release tagged `original-files` in this repository, so
-that the archive never enters the git history. This has to be set up once: under *Releases > Draft a
-new release*, create the tag `original-files`, attach `Galactic_Trader_1.13.sit`, tick *Set as a pre-release* and
-publish it.
+Maintainers publish a kit with *Actions > Release > Run workflow*, which asks for a version tag such as `v1.0.0`.
+The workflow packs the committed files, then checks on Windows and Linux that the kit installs, that the
+runtime and hooks compile and that the build asks for the original game. It cannot run the game tests, so run those
+first.
 
-**The packages contain the original game's code and data. Keep this repository private.** The
-workflow refuses to run if the repository is public.
+`python tools/package.py v1.0.0` packs a finished build for your own use. **That package contains the
+original game's code and data: do not share it.**
 
 ## Updating Centris
 
@@ -109,8 +111,16 @@ This moves the submodule to the newest `main`, rebuilds from scratch and runs th
 | `centris/` | Centris submodule: the generic recompiler and Toolbox runtime |
 | `game.toml` | This game's configuration: names, source files and runtime settings |
 | `tests/test_game.py` | Recompiler checks and scripted runs of the game |
-| `tools/package.py` | Puts a finished build into a release archive |
+| `tools/source_kit.py` | Packs the source kit for a release |
+| `tools/check_kit.py` | Checks that need no original game |
+| `tools/package.py` | Packs a finished build for your own use |
 | `tools/bump_centris.py` | Moves the submodule forward and checks the result |
 | `.github/workflows/release.yml` | The release pipeline |
 
 Centris stays generic: nothing about this game belongs in the submodule.
+
+## Licence
+
+The code in this repository is released under the MIT licence; see [LICENSE](LICENSE). The licence does not cover
+Galactic Trader itself, which belongs to its owners and is not included. This project is not affiliated with or
+endorsed by them or by Apple Inc.
