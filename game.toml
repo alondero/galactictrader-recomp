@@ -19,3 +19,6 @@ controls = "classic"  # "classic" System 7 look, or "modern" flat desktop-style 
 backend = "auto"  # auto: win32 on Windows, sdl2 on Linux
 screen_depth = 8  # with more colours it warns that it lacks the memory to show them
 # screen = "640x480"  # fixed Mac screen size; default fills the desktop work area
+
+[android]
+icon = "original"
