@@ -9,6 +9,8 @@
 GalacticTraderData/
 build/
 dist/
+*.apk
+*.keystore
 /galactictrader
 /galactictrader.exe
 SDL2.dll
